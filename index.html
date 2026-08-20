@@ -1,0 +1,419 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chess Club Sidebar</title>
+  <style>
+    :root {
+      --bg-dark: #1b0a2a;
+      --card-bg: #241442;
+      --turq: #00f5d4;
+      --purple: #9d4edd;
+      --gold: #ffd700;
+      --text: #ffffff;
+    }
+
+    body {
+      margin: 0;
+      padding: 10px;
+      background: transparent;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+    }
+
+    .sidebar-container {
+      width: 100%;
+      max-width: 320px;
+      background: linear-gradient(135deg, var(--bg-dark) 0%, #0d1b2a 100%);
+      padding: 16px;
+      border-radius: 16px;
+      box-sizing: border-box;
+      border: 2px solid var(--purple);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* BLOCK STYLING WITH HOVER GLOW EFFECTS */
+    .block {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      border: 1px solid transparent;
+    }
+
+    .glow-turq { border-left: 4px solid var(--turq); }
+    .glow-turq:hover {
+      transform: scale(1.02);
+      border-color: var(--turq);
+      box-shadow: 0 0 15px rgba(0, 245, 212, 0.4);
+    }
+
+    .glow-purple { border-left: 4px solid var(--purple); }
+    .glow-purple:hover {
+      transform: scale(1.02);
+      border-color: var(--purple);
+      box-shadow: 0 0 15px rgba(157, 78, 221, 0.5);
+    }
+
+    /* ENLARGED TITLE */
+    .moving-title-container {
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .moving-title {
+      display: inline-block;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--turq);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: marquee 10s linear infinite;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .block-title {
+      font-size: 13px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin: 0 0 8px 0;
+    }
+
+    .purple-text { color: var(--purple); }
+    .turq-text { color: var(--turq); }
+
+    .stat-number {
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--turq);
+    }
+
+    /* PHONE-LIKE NEWEST MEMBERS CONTAINER */
+    .phone-container {
+      background: #120720;
+      border: 3px solid #3c1661;
+      border-radius: 20px;
+      padding: 12px 8px;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+      position: relative;
+    }
+
+    .phone-notch {
+      width: 50px;
+      height: 6px;
+      background: #3c1661;
+      border-radius: 4px;
+      margin: 0 auto 10px auto;
+    }
+
+    .member-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 8px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+
+    .member-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid var(--turq);
+      object-fit: cover;
+    }
+
+    .member-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .member-link {
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--turq);
+      text-decoration: none;
+    }
+
+    .member-link:hover { text-decoration: underline; }
+
+    .member-rating {
+      font-size: 11px;
+      color: var(--text);
+    }
+
+    /* CALENDAR GRID */
+    .calendar-header {
+      font-size: 14px;
+      font-weight: bold;
+      color: var(--turq);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+      font-size: 11px;
+    }
+
+    .day-name { font-weight: bold; color: var(--purple); }
+    .day-cell {
+      padding: 4px 0;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 4px;
+    }
+
+    .today {
+      background: var(--turq);
+      color: #000000;
+      font-weight: bold;
+    }
+
+    /* GOLD BUTTON FOR PARTNERSHIPS */
+    .gold-btn {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, #ffd700 0%, #b8860b 100%);
+      color: #000000;
+      text-align: center;
+      padding: 10px 0;
+      border-radius: 8px;
+      font-weight: bold;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(255, 215, 0, 0.3);
+      transition: transform 0.2s ease;
+      box-sizing: border-box;
+    }
+
+    .gold-btn:hover { transform: scale(1.03); }
+
+    /* CELEBRATE CHECKMATE EMOJI BUTTON */
+    .celebrate-btn {
+      display: block;
+      width: 100%;
+      background: var(--purple);
+      color: #ffffff;
+      text-align: center;
+      padding: 10px 0;
+      border-radius: 8px;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .celebrate-btn:hover {
+      background: #b565f0;
+      transform: scale(1.02);
+    }
+
+    /* FLOATING EMOJI ANIMATION */
+    .emoji-particle {
+      position: absolute;
+      bottom: 20px;
+      font-size: 24px;
+      pointer-events: none;
+      animation: floatUp 2s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-300px) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar-container" id="sidebar">
+
+    <!-- ENLARGED MOVING TITLE -->
+    <div class="block glow-turq">
+      <div class="moving-title-container">
+        <span class="moving-title">★ CLUB HEADQUARTERS ★</span>
+      </div>
+    </div>
+
+    <!-- MEMBER COUNT -->
+    <div class="block glow-purple">
+      <p class="block-title purple-text">Total Members</p>
+      <div id="member-count" class="stat-number">Loading...</div>
+    </div>
+
+    <!-- MEMBER OF THE MONTH -->
+    <div class="block glow-turq">
+      <p class="block-title turq-text">Member of the Month</p>
+      <p>🏆 @UsernameHere</p>
+    </div>
+
+    <!-- CO-OWNERS -->
+    <div class="block glow-purple">
+      <p class="block-title purple-text">Co-Owners</p>
+      <p>• @OwnerOne</p>
+      <p>• @OwnerTwo</p>
+    </div>
+
+    <!-- PHONE-STYLE NEWEST MEMBERS WITH CLICKABLE PROFILE LINKS -->
+    <div class="block glow-turq">
+      <p class="block-title turq-text">Newest Members</p>
+      <div class="phone-container">
+        <div class="phone-notch"></div>
+        <div id="newest-members-list">Fetching members...</div>
+      </div>
+    </div>
+
+    <!-- AUTOMATIC CALENDAR SECTION -->
+    <div class="block glow-purple">
+      <p class="block-title purple-text">Events Calendar</p>
+      <div id="calendar-header" class="calendar-header"></div>
+      <div id="calendar-grid" class="calendar-grid"></div>
+    </div>
+
+    <!-- PARTNERSHIP WITH GOLD BUTTON -->
+    <div class="block glow-turq">
+      <p class="block-title turq-text">Partnerships</p>
+      <a href="https://www.chess.com/club/checkered-chess" target="_blank" class="gold-btn">
+        👑 Visit Partnered Club
+      </a>
+    </div>
+
+    <!-- CELEBRATE CHECKMATE EMOJI BUTTON -->
+    <button class="celebrate-btn" onclick="triggerEmojis()">
+      🎉 Celebrate Checkmate!
+    </button>
+
+  </div>
+
+  <script>
+    const CLUB_SLUG = 'test-37'; // Replace with your exact club slug
+    const DEFAULT_AVATAR = 'https://www.chess.com/bundles/web/images/user-pawn.410313f8.svg';
+
+    async function initializeSidebar() {
+      // 1. Fetch Member Count
+      try {
+        const res = await fetch(`https://api.chess.com/pub/club/${CLUB_SLUG}`);
+        if (res.ok) {
+          const data = await res.json();
+          document.getElementById('member-count').innerText = data.members_count.toLocaleString();
+        }
+      } catch (e) { document.getElementById('member-count').innerText = 'N/A'; }
+
+      // 2. Fetch Newest Members (Phone Layout with Clickable Username Links)
+      try {
+        const res = await fetch(`https://api.chess.com/pub/club/${CLUB_SLUG}/members`);
+        if (res.ok) {
+          const data = await res.json();
+          const weekly = data.weekly || [];
+          const container = document.getElementById('newest-members-list');
+          container.innerHTML = '';
+
+          const recent = weekly.slice(-3).reverse();
+          for (const m of recent) {
+            let avatar = DEFAULT_AVATAR;
+            let rating = 'Unrated';
+
+            try {
+              const pRes = await fetch(`https://api.chess.com/pub/player/${m.username}`);
+              if (pRes.ok) {
+                const pData = await pRes.json();
+                if (pData.avatar) avatar = pData.avatar;
+              }
+
+              const sRes = await fetch(`https://api.chess.com/pub/player/${m.username}/stats`);
+              if (sRes.ok) {
+                const sData = await sRes.json();
+                const ratings = [
+                  sData.chess_rapid?.last?.rating || 0,
+                  sData.chess_blitz?.last?.rating || 0,
+                  sData.chess_bullet?.last?.rating || 0
+                ];
+                const maxR = Math.max(...ratings);
+                if (maxR > 0) rating = `${maxR} Rating`;
+              }
+            } catch (err) {}
+
+            const div = document.createElement('div');
+            div.className = 'member-item';
+            div.innerHTML = `
+              <img src="${avatar}" class="member-avatar">
+              <div class="member-info">
+                <a href="https://www.chess.com/member/${m.username}" target="_blank" class="member-link">@${m.username}</a>
+                <span class="member-rating">⚡ ${rating}</span>
+              </div>
+            `;
+            container.appendChild(div);
+          }
+        }
+      } catch (e) {}
+
+      // 3. Render Calendar
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const now = new Date();
+      const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      document.getElementById('calendar-header').innerText = `${monthNames[now.getMonth()]} ${now.getFullYear()}`;
+
+      const grid = document.getElementById('calendar-grid');
+      grid.innerHTML = '';
+
+      const days = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+      days.forEach(d => {
+        const div = document.createElement('div');
+        div.className = 'day-name';
+        div.innerText = d;
+        grid.appendChild(div);
+      });
+
+      const firstDay = new Date(now.getFullYear(), now.getMonth(), 1).getDay();
+      const totalDays = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+
+      for (let i = 0; i < firstDay; i++) {
+        grid.appendChild(document.createElement('div'));
+      }
+
+      for (let day = 1; day <= totalDays; day++) {
+        const div = document.createElement('div');
+        div.className = 'day-cell';
+        if (day === now.getDate()) div.classList.add('today');
+        div.innerText = day;
+        grid.appendChild(div);
+      }
+    }
+
+    function triggerEmojis() {
+      const emojis = ['♟️', '♛', '♚', '🔥', '🏆', '⭐', '⚡'];
+      const container = document.getElementById('sidebar');
+
+      for (let i = 0; i < 15; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'emoji-particle';
+        particle.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        particle.style.left = `${Math.random() * 80 + 10}%`;
+        particle.style.animationDuration = `${1.5 + Math.random()}s`;
+
+        container.appendChild(particle);
+        setTimeout(() => particle.remove(), 2500);
+      }
+    }
+
+    initializeSidebar();
+  </script>
+</body>
+</html>
